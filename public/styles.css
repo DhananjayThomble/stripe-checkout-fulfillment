@@ -1,0 +1,32 @@
+:root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #171b26; background: #f4f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; align-items: center; padding: 1rem max(1.25rem, calc((100vw - 930px) / 2)); background: #202940; color: white; }
+header a { color: white; }
+.brand { font-weight: 700; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+main { max-width: 970px; margin: auto; padding: 2.3rem 1.25rem 4rem; }
+.mode { color: #454e66; font-size: .875rem; }
+h1 { line-height: 1.15; margin: .35rem 0 1.2rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+h2 { line-height: 1.25; }
+a { color: #31418d; }
+button, .button { background: #34478f; color: white; border: 1px solid #34478f; border-radius: .45rem; font: inherit; font-weight: 600; cursor: pointer; padding: .55rem .95rem; display: inline-block; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #9871e9; outline-offset: 3px; }
+form { margin: 1rem 0; }
+label { display: block; margin-bottom: .7rem; }
+input, select { display: block; font: inherit; padding: .4rem .5rem; }
+.card, .notice, .table { background: white; border: 1px solid #dce1eb; border-radius: .7rem; margin: 1rem 0; }
+.card, .notice { padding: 1rem 1.25rem; }
+.notice { border-left: 5px solid #34478f; }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid #dce1eb; }
+tbody tr:last-child td { border: 0; }
+th { background: #edf0f8; }
+dl { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .45rem .7rem; }
+dt { font-weight: 650; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.status { display: inline-block; font-size: .85rem; padding: .22rem .52rem; border-radius: .35rem; background: #edf0f7; }
+.status.repairable, .status.resolved { color: #0e512d; background: #e3f4e8; }
+.status.review { color: #743e10; background: #fcebcf; }
+li { margin-bottom: .65rem; }
