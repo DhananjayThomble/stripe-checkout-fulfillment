@@ -55,6 +55,8 @@ export function purchaseView(item, history, session, feedback) {
     <dt>Grant for this purchase</dt><dd>${item.status === 'resolved' ? '1' : '0'}</dd></dl>
     ${item.status === 'repairable' ? `<h2>Repair preview</h2><p>Grant Pro to ${escape(item.account.name)} for this purchase.</p>
       ${form('/support/' + id + '/repair', 'Apply repair', session)}` : ''}
+    ${session.role === 'demo' && item.status === 'resolved' && feedback?.status === 'granted'
+      ? form('/support/' + id + '/repair', 'Apply repair again', session) : ''}
     ${session.role === 'demo' ? form('/support/' + id + '/replay', 'Deliver delayed demo webhook', session) : ''}</section>
     <h2>Activity</h2>${history.length ? `<ol>${history.map(entry => `<li>
       <strong>${escape(statusLabel(entry.outcome))}</strong> · ${escape(entry.actor)} · ${escape(entry.occurred_at)}

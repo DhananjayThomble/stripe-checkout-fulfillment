@@ -19,8 +19,9 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and choose **Start demo**. I
 1. Maya’s account says **Pro is locked**. The demo has already recorded a synthetic payment.
 2. Open **Support console**. The **Ready to repair** row is Maya’s matched purchase. The other row is deliberately missing its purchase reference and stays in **Needs review**.
 3. Inspect the matched purchase and read the repair preview. Choose **Apply repair**.
-4. Choose **Deliver delayed demo webhook**. The activity shows the result and the grant count stays at one.
-5. Return to **Customer view** and open the **Pro workspace**. Use **Reset demo** from the support queue to start the incident again. A separate browser profile gets its own copy.
+4. Choose **Apply repair again**. The page shows **Already resolved** and **Grant for this purchase** stays at one.
+5. Choose **Deliver delayed demo webhook**. The activity shows the delivery outcome and the grant count stays at one.
+6. Return to **Customer view** and open the **Pro workspace**. Use **Reset demo** from the support queue to start the incident again. A separate browser profile gets its own copy.
 
 ## Learn from the code
 

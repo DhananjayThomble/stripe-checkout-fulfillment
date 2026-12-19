@@ -53,6 +53,11 @@ test('the browser demo discovers, repairs, replays and resets only its own data'
   })).response.status, 403);
   const fix = await judge('/support/' + id + '/repair', { method: 'POST', form: {} });
   assert.match(fix.html, /Pro access granted/);
+  assert.ok(fix.html.includes('action="/support/' + id + '/repair"'));
+  assert.match(fix.html, /<button type="submit">Apply repair again<\/button>/);
+  const repeat = await judge('/support/' + id + '/repair', { method: 'POST', form: {} });
+  assert.match(repeat.html, /role="status"><strong>Already resolved\./);
+  assert.match(repeat.html, /<dt>Grant for this purchase<\/dt><dd>1<\/dd>/);
   const replay = await judge('/support/' + id + '/replay', { method: 'POST', form: {} });
   assert.match(replay.html, /Already resolved/);
   assert.match((await judge('/customer/feature')).html, /Your Pro workspace/);
