@@ -86,3 +86,15 @@ test('test-mode webhook rejects bad authentication and accepts an SDK-signed eve
   assert.equal(store.hasAccess(account.id), true);
   assert.equal(store.audit(purchase.id).length, 1);
 });
+
+test('browser policy preserves same-origin form posts and permits Stripe Checkout in test mode', async t => {
+  const demo = await start(t);
+  const demoHome = await fetch(demo.url);
+  assert.equal(demoHome.headers.get('referrer-policy'), 'same-origin');
+  assert.match(demoHome.headers.get('content-security-policy'), /form-action 'self';/);
+  const stripeApp = await start(t, {
+    mode: 'stripe-test', provider: {}, customerPassword: 'customer-passphrase', operatorPassword: 'operator-passphrase'
+  });
+  const testHome = await fetch(stripeApp.url);
+  assert.match(testHome.headers.get('content-security-policy'), /form-action 'self' https:\/\/checkout\.stripe\.com;/);
+});
